@@ -1,89 +1,21 @@
-/* Tailwind v4: una sola línea sustituye a base/components/utilities. */
+/* Tailwind v4: con esta línea ya tenemos todas las utilidades. */
 @import "tailwindcss";
 
-/* Modo oscuro manual (como en la M5): dark: se activa cuando <html> tiene
-   la clase "dark", que pondrá el botón de tema. Sin esta línea, dark:
-   seguiría solo la preferencia del sistema. */
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* ─────────────────────────────────────────────────────────────────────
-   SISTEMA DE DISEÑO de we_are_root, el mismo de la M5. Cada variable
-   genera utilidades (--color-ataque-600 → bg-ataque-600, text-ataque-600…)
-   y queda como variable CSS en :root.
-   Contrastes comprobados en la M5 con la fórmula WCAG: texto blanco sobre
-   los 600 ≥ 5,3:1; los 700 sobre papel ≥ 6,8:1; los 300 sobre tinta ≥ 8:1.
-   ───────────────────────────────────────────────────────────────────── */
+/* Colores y medidas de we_are_root (los mismos de la M5).
+   Cada variable crea utilidades: --color-ataque-600 → bg-ataque-600, text-ataque-600… */
 @theme {
-  /* Ataque (Red Team) */
-  --color-ataque-50: #fff1f1;
-  --color-ataque-300: #ff9a9e;
-  --color-ataque-600: #c8323a;
-  --color-ataque-700: #a3242b;
-
-  /* Defensa (Blue Team) */
-  --color-defensa-50: #eef5ff;
-  --color-defensa-300: #8cbcff;
-  --color-defensa-600: #1d5fd1;
-  --color-defensa-700: #174ea6;
-
-  /* Púrpura (Purple Team): donde ataque y defensa se encuentran */
-  --color-purpura-50: #f4efff;
-  --color-purpura-300: #c4a8ff;
-  --color-purpura-600: #6d3fd6;
+  --color-ataque-600: #c8323a; /* Red Team */
+  --color-defensa-600: #1d5fd1; /* Blue Team */
+  --color-purpura-600: #6d3fd6; /* Purple Team */
   --color-purpura-700: #5a2fb8;
-
-  /* Fondos: papel (claro) y tinta (oscuro) */
-  --color-papel: #f7f5f0;
-  --color-tinta-700: #1c2233;
-  --color-tinta-800: #131826;
-  --color-tinta-950: #0b0d14;
-
-  /* Tokens con nombre: py-seccion, rounded-tarjeta */
-  --spacing-seccion: 6rem;
-  --radius-tarjeta: 1.25rem;
-
-  /* Animación de entrada (bonus de la M5) → animate-aparecer */
-  --animate-aparecer: aparecer 0.7s ease-out both;
-
-  @keyframes aparecer {
-    from {
-      opacity: 0;
-      transform: translateY(1.5rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+  --color-papel: #f7f5f0; /* fondo claro */
+  --color-tinta-800: #131826; /* fondo oscuro de la cabecera */
+  --radius-tarjeta: 1.25rem; /* rounded-tarjeta */
 }
 
-/* Tipografías. CAMBIO respecto a la M5: allí venían de un <link> a Google
-   Fonts en index.html; aquí las carga next/font en layout.jsx, que las
-   descarga al compilar y las sirve desde nuestro propio dominio (sin
-   petición a Google en cada visita). next/font deja cada fuente en una
-   variable CSS (--fuente-grotesk, --fuente-mono) y "inline" hace que la
-   utilidad use esa variable directamente: font-display → var(--fuente-grotesk). */
+/* Fuentes: next/font (layout.jsx) las deja en --fuente-grotesk y --fuente-mono.
+   "inline" hace que font-display y font-mono usen esas variables. */
 @theme inline {
-  --font-display: var(--fuente-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--fuente-mono), ui-monospace, monospace;
-}
-
-/* Estilos base: lo que no es una utilidad de un elemento concreto. */
-@layer base {
-  html {
-    color-scheme: light;
-  }
-  html.dark {
-    /* Barras de desplazamiento y controles nativos en oscuro. */
-    color-scheme: dark;
-  }
-  /* Foco visible en todo lo interactivo (solo con teclado). Morado:
-     contrasta ≥ 5,7:1 en los dos temas. */
-  :focus-visible {
-    outline: 3px solid var(--color-purpura-600);
-    outline-offset: 3px;
-  }
-  html.dark :focus-visible {
-    outline-color: var(--color-purpura-300);
-  }
+  --font-display: var(--fuente-grotesk), sans-serif;
+  --font-mono: var(--fuente-mono), monospace;
 }
